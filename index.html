@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
 <style>
-/* Layout: wireframe structure ? top bar (title, Home, Explore menu), Focus box, selector row, then one or two "monitor" panels per page */
+/* Layout: wireframe structure — top bar (title, Home, Explore menu), Focus box, selector row, then one or two "monitor" panels per page */
 :root{
   --paper:#f3f4f1; --panel:#ffffff; --ink:#1b2126; --muted:#5d6872; --rule:#d9ddd8;
   --gaze:#c2185b; --gaze-soft:rgba(194,24,91,.18);
@@ -168,8 +168,8 @@ section[data-view="info-seeking"]{
     </header>
     <div class="focus"><span class="eyebrow">Focus</span><p>Some reading is <b>gathering</b>: you read a news story and take in whatever it says. Some is <b>hunting</b>: you already know what you need, like scanning a page for one answer. In a lab study, 360 people read news stories while a camera tracked exactly where their eyes went. Half of them were told the question before reading. Here is what their eyes reveal.</p></div>
     <div class="cards">
-      <a class="card" href="#info-seeking"><span class="eyebrow">Explore</span><span class="q">Does knowing the question change where you look?</span><span class="muted">A hunter and a gatherer read the same paragraph, side by side.</span><span class="go">Hunting vs. gathering ?</span></a>
-      <a class="card" href="#watch-someone-read"><span class="eyebrow">Explore</span><span class="q">What does reading look like up close, and the second time through?</span><span class="muted">Replay one reader's eyes pause by pause, then compare their first and second read.</span><span class="go">Watch someone read ?</span></a>
+      <a class="card" href="#info-seeking"><span class="eyebrow">Explore</span><span class="q">Does knowing the question change where you look?</span><span class="muted">A hunter and a gatherer read the same paragraph, side by side.</span><span class="go">Hunting vs. gathering →</span></a>
+      <a class="card" href="#watch-someone-read"><span class="eyebrow">Explore</span><span class="q">What does reading look like up close, and the second time through?</span><span class="muted">Replay one reader's eyes pause by pause, then compare their first and second read.</span><span class="go">Watch someone read →</span></a>
     </div>
     <section class="panel" aria-labelledby="h-cond">
       <div class="row" style="justify-content:space-between;align-items:center">
@@ -370,7 +370,7 @@ function drawParagraph(box,trial,{mode="path",time=Infinity,heatMax=null}={}){
     shown.forEach((f,i)=>{const last=i===shown.length-1&&time<Infinity,c=el("circle",{cx:f.x,cy:f.y,r:6+Math.sqrt(f.dur)*1.3,fill:last?gaze:css("--gaze-soft"),stroke:gaze,"stroke-width":last?3:1},svg);
       c.addEventListener("mousemove",ev=>showTip(ev,`pause #${f.i}: ${f.dur} ms<br>${(f.t/1000).toFixed(1)} s into reading`));c.addEventListener("mouseleave",hideTip)})}
 }
-function loading(box){box.querySelectorAll("svg:not(.icon),.msg").forEach(e=>e.remove());box.insertAdjacentHTML("afterbegin",'<p class="msg">Loading reader?</p>')}
+function loading(box){box.querySelectorAll("svg:not(.icon),.msg").forEach(e=>e.remove());box.insertAdjacentHTML("afterbegin",'<p class="msg">Loading reader…</p>')}
 function stats(box,t){
   if(!t){box.innerHTML="";return}
   const total=t.fix.reduce((s,f)=>s+f.dur,0),fixated=new Set(t.fix.map(f=>f.ia).filter(Boolean));let regs=0;
@@ -501,7 +501,7 @@ function fixStats(box,note,t){
 // eligible trial and work out, for each word:
 //   avgMs   = (sum over trials of the total fixation time on that word) / (number of eligible trials)
 //             A trial in which the word was never fixated contributes 0 ms, so it stays in the average.
-//   skipPct = (number of eligible trials with no fixation on that word) / (number of eligible trials) � 100
+//   skipPct = (number of eligible trials with no fixation on that word) / (number of eligible trials) × 100
 // A trial is eligible only if its fixation record and the word layout are both present. Trials with a
 // missing or empty fixation record are counted in `missing` and are NOT treated as "skipped every word".
 // Each reader is counted at most once. Results are cached, so each combination is computed only once.
@@ -542,7 +542,7 @@ function drawWordBars(box,rows,o){
   o.ticks.forEach(v=>el("line",{x1:x(v),x2:x(v),y1:0,y2:H,stroke:rule},svg));
   rows.forEach((r,k)=>{const y=k*rowH+4,v=r[o.key],g=el("g",{},svg),chs=[...r.word];
     el("text",{x:26,y:y+13,"text-anchor":"end","font-size":10,"font-family":mono,fill:mut},g).textContent=r.n;
-    el("text",{x:32,y:y+13,"font-size":12,"font-family":mono,fill:ink},g).textContent=chs.length>chars?chs.slice(0,chars-1).join("")+"?":r.word;
+    el("text",{x:32,y:y+13,"font-size":12,"font-family":mono,fill:ink},g).textContent=chs.length>chars?chs.slice(0,chars-1).join("")+"…":r.word;
     if(v>0)el("rect",{x:lw,y:y+3,width:Math.max(1.5,x(v)-lw),height:rowH-6,rx:2,fill:o.color},g);
     el("text",{x:x(v)+5,y:y+13,"font-size":11,"font-family":mono,fill:ink},g).textContent=o.fmt(v);
     const hit=el("rect",{x:0,y,width:W,height:rowH,fill:"transparent"},g);
@@ -560,7 +560,7 @@ function renderWordCharts(){
     // the reader currently in the replay, so the tooltip can show how they compare with their group
     const mine=spT&&spT.a===st.ai&&spT.diff===SP_DIFF&&spT.areas.length===total?dwell(spT):null;
     const mineLooked=mine?new Set(spT.fix.map(f=>f.ia)):null;
-    const head=r=>`<b>${esc(r.word)}</b> � word ${r.n} of ${total}<br>`;
+    const head=r=>`<b>${esc(r.word)}</b> · word ${r.n} of ${total}<br>`;
     const maxMs=Math.max(1,...ws.words.map(w=>w.avgMs)),step=[10,20,25,50,100,200,250,500,1000].find(s=>maxMs/s<=5)||2000,top=Math.ceil(maxMs/step)*step;
     drawWordBars(boxA,ws.words,{key:"avgMs",max:top,ticks:Array.from({length:Math.round(top/step)+1},(_,i)=>i*step),color,
       axisLabel:"Average fixation time (ms)",label:`Average fixation time per word, ${N} ${group} readers`,fmt:v=>Math.round(v),
@@ -568,7 +568,7 @@ function renderWordCharts(){
     drawWordBars(boxS,ws.words,{key:"skipPct",max:100,ticks:[0,25,50,75,100],color,
       axisLabel:"Readers who skipped the word (%)",label:`Share of ${N} ${group} readers who skipped each word`,fmt:v=>Math.round(v)+"%",
       tip:r=>head(r)+`skipped by ${r.skipped} of ${N} ${group} readers (${r.skipPct.toFixed(1)}%)`+(mineLooked?`<br>reader in the replay: ${mineLooked.has(r.n)?"looked at it":"skipped it"}`:"")});
-    note.innerHTML=`Averages for the <b>${N} ${group} readers</b> who read the original version of ?${esc(st.label)}? for the first time.`+(mine?" The reader in the replay above is one of them. ":spT?" The reader in the replay above read the simplified version, so they are not part of this average. ":" ")
+    note.innerHTML=`Averages for the <b>${N} ${group} readers</b> who read the original version of “${esc(st.label)}” for the first time.`+(mine?" The reader in the replay above is one of them. ":spT?" The reader in the replay above read the simplified version, so they are not part of this average. ":" ")
       +`A word counts as skipped when a reader never paused on it; for the attention average, a skipped word counts as 0 ms.`
       +(ws.missing?` ${ws.missing} reading${ws.missing>1?"s":""} with no fixation record ${ws.missing>1?"were":"was"} left out.`:"");
   }catch(err){fail("These charts could not be drawn from the eye-tracking data.")}
@@ -664,7 +664,7 @@ function renderScatter(){
   const mut=css("--muted"),rule=css("--rule"),mono=css("--mono");
   for(let v=y0;v<=100;v+=10){el("line",{x1:m.l,x2:W-m.r,y1:ys(v),y2:ys(v),stroke:rule},svg);el("text",{x:m.l-8,y:ys(v)+4,"text-anchor":"end","font-size":12,"font-family":mono,fill:mut},svg).textContent=v}
   (xi===2?[0,100,200,300,400,500,600]:[0,20,40,60,80]).forEach(v=>{el("line",{x1:xs(v),x2:xs(v),y1:m.t,y2:m.t+ih,stroke:rule,"stroke-opacity":.5},svg);el("text",{x:xs(v),y:m.t+ih+18,"text-anchor":"middle","font-size":12,"font-family":mono,fill:mut},svg).textContent=v});
-  el("text",{x:m.l+iw/2,y:H-10,"text-anchor":"middle","font-size":13,fill:css("--ink")},svg).textContent=xi===2?"Time per word (ms) � slower readers ?":"Words skipped (%) � more skimming ?";
+  el("text",{x:m.l+iw/2,y:H-10,"text-anchor":"middle","font-size":13,fill:css("--ink")},svg).textContent=xi===2?"Time per word (ms) · slower readers →":"Words skipped (%) · more skimming →";
   el("text",{transform:`translate(14,${m.t+ih/2}) rotate(-90)`,"text-anchor":"middle","font-size":13,fill:css("--ink")},svg).textContent="Questions correct (%)";
   data.forEach(r=>{const c=r[1]==="H"?css("--hunt"):css("--gather"),d=el("circle",{cx:xs(r[xi]),cy:ys(Math.max(y0,r[3])),r:5,fill:c,"fill-opacity":.55,stroke:c},svg);
     d.addEventListener("mousemove",ev=>showTip(ev,`<b>One ${r[1]==="H"?"hunting":"gathering"} reader</b><br>${r[2]} ms per word<br>${r[4]}% of words skipped<br>${r[3]}% of questions right`));d.addEventListener("mouseleave",hideTip)});
