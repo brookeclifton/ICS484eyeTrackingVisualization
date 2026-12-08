@@ -4,7 +4,7 @@ An interactive web visualization of eye-tracking data that asks a simple questio
 
 Some reading is *gathering*: you read a news story and take in whatever it says. Some is *hunting*: you already know what you need and scan for it. In the OneStop study, 360 people read news articles while an eye tracker recorded exactly where their eyes went. Half of them saw the comprehension question before reading. This site uses that data to show what their eyes reveal.
 
-**Live site:** https://brookeclifton.github.io/eyetracking_ICS484_datavisualization/
+**Live site:** [https://brookeclifton.github.io/eyetracking_ICS484_datavisualization/](https://brookeclifton.github.io/ICS484eyeTrackingVisualization/)
 
 ## What's on the site
 
